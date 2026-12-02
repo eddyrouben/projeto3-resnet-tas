@@ -1,22 +1,13 @@
 # Projeto 3 — Alinhamento topológico na classificação de raças de cães
 
-O notebook compara os vizinhos das mesmas imagens antes e depois do ajuste fino de uma ResNet-18 para 12 raças do Oxford-IIIT Pet.
+Este projeto investiga como o ajuste fino muda quais fotos uma ResNet-18 considera parecidas. Usamos 12 raças de cães do [Oxford-IIIT Pet](https://huggingface.co/datasets/timm/oxford-iiit-pet) e comparamos o checkpoint [microsoft/resnet-18](https://huggingface.co/microsoft/resnet-18), pré-treinado em ImageNet-1k, com uma cópia em que ajustamos o último estágio e treinamos um classificador para as 12 raças.
 
-Abra `projeto3.ipynb` no Colab, selecione uma GPU, descomente a célula de instalação se necessário e execute as células em ordem. Para rodar localmente em um ambiente Python com PyTorch instalado, instale as demais dependências e abra o notebook.
+## Método
 
-```sh
-python -m pip install "datasets>=3,<5" "transformers>=4.51,<6" safetensors pillow scikit-learn matplotlib pandas jupyter
-jupyter notebook projeto3.ipynb
-```
+Passamos as mesmas 1.199 fotos de teste pelas duas versões e extraímos os vetores antes da camada de classificação. Para cada foto, buscamos os vizinhos mais próximos pela distância cosseno e usamos o índice de Jaccard para medir a sobreposição entre as duas listas. Repetimos a comparação para diferentes tamanhos de vizinhança e aplicamos a normalização do [Topological Alignment Spectrum (TAS)](https://arxiv.org/pdf/2411.08687), que leva em conta a sobreposição esperada ao acaso.
 
-As tabelas, as três figuras e o resumo das métricas são gravados em `resultados/`. A primeira execução baixa os dados e o checkpoint do Hugging Face. O notebook também funciona em CPU.
+## Resultados
 
-## Estrutura do vídeo de cinco minutos
+Com cinco vizinhos por foto, o Jaccard médio foi **0,384** e o TAS foi **0,383**. A proporção de vizinhos da mesma raça subiu de **91,4% para 92,5%** após o ajuste fino. A versão ajustada alcançou **92,3% de F1 macro** no teste. Os resultados correspondem a uma execução com uma única semente.
 
-| Tempo | Conteúdo |
-| --- | --- |
-| 0:00–0:45 | Apresentem a pergunta e as 12 raças. Expliquem o que cada versão da ResNet aprendeu. |
-| 0:45–1:40 | Mostrem a divisão dos dados, o ajuste do último estágio e de onde saem os vetores de cada foto. |
-| 1:40–2:40 | Usem a foto 32 do caderno para explicar o Jaccard de 3/7. Expliquem como variar o número de vizinhos dá origem à curva TAS. |
-| 2:40–4:15 | Mostrem a curva TAS, a fração de vizinhos da mesma raça e o exemplo visual de cinco vizinhos. Relacionem as três figuras aos valores de `resumo.json`. |
-| 4:15–5:00 | Apresentem o F1 macro e a conclusão. Indiquem que o experimento usa uma semente e um ajuste fino parcial. |
+[Notebook](projeto3.ipynb) · [Relatório](Relatorio_Projeto3.pdf) · [Curva TAS](resultados/tas.png) · [Comparação visual dos vizinhos](resultados/vizinhos.png)
