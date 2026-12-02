@@ -1,0 +1,4 @@
+.hf/
+.deps/
+.ipynb_checkpoints/
+__pycache__/

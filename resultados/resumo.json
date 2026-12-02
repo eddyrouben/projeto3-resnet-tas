@@ -1,0 +1,16 @@
+{
+  "semente": 42,
+  "melhor_epoca": 4,
+  "n_treino": 953,
+  "n_validacao": 239,
+  "n_teste": 1199,
+  "f1_macro_teste": 0.9230968701372988,
+  "acuracia_teste": 0.9232693911592994,
+  "k5": {
+    "k": 5.0,
+    "jaccard_medio": 0.38381521638402366,
+    "tas": 0.3825239657896901,
+    "mesma_raca_original": 0.9135946622185154,
+    "mesma_raca_ajustada": 0.9247706422018349
+  }
+}
