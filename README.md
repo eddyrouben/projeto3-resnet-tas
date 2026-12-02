@@ -10,4 +10,4 @@ Passamos as mesmas 1.199 fotos de teste pelas duas versões e extraímos os veto
 
 Com cinco vizinhos por foto, o Jaccard médio foi **0,384** e o TAS foi **0,383**. A proporção de vizinhos da mesma raça subiu de **91,4% para 92,5%** após o ajuste fino. A versão ajustada alcançou **92,3% de F1 macro** no teste. Os resultados correspondem a uma execução com uma única semente.
 
-[Notebook](projeto3.ipynb) · [Relatório](Relatorio_Projeto3.pdf) · [Curva TAS](resultados/tas.png) · [Comparação visual dos vizinhos](resultados/vizinhos.png)
+[Notebook](projeto3.ipynb) · [Curva TAS](resultados/tas.png) · [Comparação visual dos vizinhos](resultados/vizinhos.png)
